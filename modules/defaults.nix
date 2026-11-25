@@ -115,6 +115,9 @@
     };
   };
 
-  # enable hm by default
-  den.schema.user.classes = lib.mkDefault [ "homeManager" ];
+  den.schema = {
+    # enable hm by default
+    user.classes = lib.mkDefault [ "homeManager" ];
+    host.includes = [ den.batteries.mutual-provider ];
+  };
 }
