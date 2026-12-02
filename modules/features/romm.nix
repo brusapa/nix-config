@@ -62,7 +62,7 @@
         virtualisation.oci-containers.containers = {
           romm-db = {
             # update-image: ^[0-9]+\.[0-9]+\.[0-9]+$
-            image = "mariadb:12.3.3";
+            image = "mariadb:12.3.4";
             user = "${toString config.users.users.romm.uid}:${toString config.users.groups.romm.gid}";
             volumes = [
               "${config-path}/db:/var/lib/mysql"

@@ -79,7 +79,7 @@
               name: inst:
               lib.nameValuePair "wp-${name}-db" {
                 # update-image: ^[0-9]+\.[0-9]+\.[0-9]+$
-                image = "mariadb:11.8.9";
+                image = "mariadb:11.8.10";
                 volumes = [
                   "/var/lib/wordpress/${name}/db:/var/lib/mysql"
                 ];
@@ -114,7 +114,7 @@
               in
               lib.nameValuePair "wp-${name}" {
                 # update-image: ^[0-9]+\.[0-9]+\.[0-9]+-php8\.5$
-                image = "wordpress:7.1.4-php8.5";
+                image = "wordpress:7.1.5-php8.5";
                 dependsOn = [ "wp-${name}-db" ];
                 volumes = [
                   "/var/lib/wordpress/${name}/html:/var/www/html"
