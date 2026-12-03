@@ -40,9 +40,10 @@
         enable = true;
         nssmdns4 = true;
         openFirewall = true;
-        publish = {
-          enable = true;
-          userServices = true;
+        settings.publish = {
+          publish-addresses = true;
+          disable-publishing = false;
+          disable-user-service-publishing = false;
         };
       };
     };

@@ -17,8 +17,6 @@
     ];
 
     # Lanzaboote currently replaces the systemd-boot module.
-    boot.bootspec.enable = true;
-    boot.initrd.systemd.enable = true;
     boot.loader.systemd-boot.enable = lib.mkForce false;
 
     boot.lanzaboote = {
