@@ -2,7 +2,6 @@
   den.aspects.quiet-boot = {
     nixos = {
       boot = {
-        initrd.verbose = false;
         consoleLogLevel = 0;
         kernelParams = [
           "quiet"
