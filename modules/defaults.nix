@@ -12,11 +12,11 @@
 
   # Common flake modules
   flake-file.inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
     flake-file.url = "github:denful/flake-file";
     den.url = "github:denful/den";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     disko = {
@@ -106,8 +106,6 @@
             allowPing = true;
           };
         };
-
-        system.stateVersion = lib.mkDefault "26.05";
       };
 
     homeManager = { lib, ... }: {
