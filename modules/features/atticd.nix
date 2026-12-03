@@ -37,9 +37,14 @@
           settings = {
             listen = "[::]:${toString port}";
             #api-endpoint = "https://attic.${config.reverseProxy.baseDomain}";
-            database.url = "postgresql:///atticd?host=/run/postgresql";
+            database.url = "postgresql:///atticd?host=/run/postgresql&user=atticd";
             garbage-collection.default-retention-period = "6 months";
           };
+        };
+
+        systemd.services.atticd = {
+          after = [ "postgresql-setup.service" ];
+          requires = [ "postgresql-setup.service" ];
         };
 
         reverseProxy.hosts.attic.httpPort = port;
