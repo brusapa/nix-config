@@ -53,7 +53,6 @@
     };
     nixpkgs.url = "nixpkgs/nixos-26.11";
     nixpkgs-configarr.url = "github:NixOS/nixpkgs/7525d999cd850b9a488817abc89c75dc733acf17";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
       inputs = {
