@@ -14,13 +14,10 @@
       remote-path = "/mnt/hdd1/frigate_storage/recordings";
     in
     {
-      # Import the needed secrets
-      sops.secrets = {
-        "whale-frigate-backup/ssh-private-key" = {
-          sopsFile = ../secrets.yaml;
-          owner = local-user;
-          mode = "0600";
-        };
+      sops.secrets."whale-frigate-backup/ssh-private-key" = {
+        sopsFile = ../secrets.yaml;
+        owner = local-user;
+        mode = "0600";
       };
 
       users.groups.${local-user} = { };
@@ -31,17 +28,18 @@
         description = "Backup user for whale frigate recordings";
       };
 
-      # Create backup directory if does not exist
       systemd.tmpfiles.rules = [
         "d ${local-path} 0750 ${local-user} ${local-user} -"
       ];
 
       systemd.services."whale-frigate-sync" = {
         description = "Pull whale frigate recordings via rsync";
+        restartIfChanged = false;
         serviceConfig = {
           Type = "oneshot";
           User = local-user;
           Group = local-user;
+          TimeoutStartSec = "2h";
         };
 
         path = [
@@ -50,10 +48,10 @@
         ];
 
         script = ''
-          rsync -az --delete --bwlimit=10000 \
+          rsync -a --delete --bwlimit=10000 --timeout=120 \
             -e "ssh -i ${
               config.sops.secrets."whale-frigate-backup/ssh-private-key".path
-            } -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" \
+            } -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=4" \
             ${remote-user}@${remote-host}:${remote-path} \
             ${local-path}
         '';
@@ -64,7 +62,7 @@
         wantedBy = [ "timers.target" ];
         timerConfig = {
           OnBootSec = "5m";
-          OnUnitActiveSec = "1m";
+          OnUnitInactiveSec = "1m";
           Unit = "whale-frigate-sync.service";
         };
       };

@@ -62,8 +62,12 @@
         # Open 1400 port for home assistant sonos integration
         networking.firewall.allowedTCPPorts = [ 1400 ];
 
-        services.matter-server.extraArgs = {
-          "primary-interface" = "iotVlan";
+        services.matterjs-server = {
+          # fija explícitamente la dirección y el puerto que espera tu HA (ws://…:5580/ws)
+          extraArgs = [
+            "--primary-interface"
+            "iotVlan"
+          ];
         };
 
         # DB for historic data
