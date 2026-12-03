@@ -1,9 +1,5 @@
-{ den, inputs, ... }:
+{ den, ... }:
 {
-  flake-file.inputs = {
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-  };
-
   den.aspects.immich = {
 
     includes = [
@@ -30,13 +26,8 @@
           };
         };
 
-        # TODO: Using Immich unstable module, remove
-        disabledModules = [ "services/web-apps/immich.nix" ];
-        imports = [ "${inputs.nixpkgs-unstable}/nixos/modules/services/web-apps/immich.nix" ];
-
         services.immich = {
           enable = true;
-          package = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.immich; # TODO: Using Immich unstable, remove
           mediaLocation = lib.mkDefault null;
           settings = {
             server = {
