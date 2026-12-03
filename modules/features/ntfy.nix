@@ -18,6 +18,7 @@
             "ntfy/pluto-password" = { };
             "ntfy/beszel-token" = { };
             "ntfy/healthchecks-token" = { };
+            "ntfy/gatus-token" = { };
             "ntfy/hrtbt-canary-token" = { };
             "ntfy/hrtbt-canary-url" = { };
             "ntfy/web-push-public-key" = { };
@@ -30,7 +31,9 @@
               }:user,pluto:${config.sops.placeholder."ntfy/pluto-password"}:user'
               NTFY_AUTH_TOKENS='pluto:${config.sops.placeholder."ntfy/beszel-token"}:beszel,pluto:${
                 config.sops.placeholder."ntfy/healthchecks-token"
-              }:healthchecks,pluto:${config.sops.placeholder."ntfy/hrtbt-canary-token"}:hrtbt-canary'
+              }:healthchecks,pluto:${config.sops.placeholder."ntfy/hrtbt-canary-token"}:hrtbt-canary,pluto:${
+                config.sops.placeholder."ntfy/gatus-token"
+              }:gatus'
               NTFY_WEB_PUSH_PUBLIC_KEY=${config.sops.placeholder."ntfy/web-push-public-key"}
               NTFY_WEB_PUSH_PRIVATE_KEY=${config.sops.placeholder."ntfy/web-push-private-key"}
             '';

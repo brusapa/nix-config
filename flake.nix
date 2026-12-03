@@ -29,7 +29,11 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-    hermes-agent.url = "github:NousResearch/hermes-agent/v0.22.7";
+    hermes-agent.url = "github:NousResearch/hermes-agent/v0.23.4";
+    hermes-official-plugins = {
+      url = "github:NousResearch/hermes-official-plugins/968160cec673d7c41b225e51604cc47048ceca8f";
+      flake = false;
+    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";

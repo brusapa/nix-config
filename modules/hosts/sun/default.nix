@@ -39,6 +39,7 @@
       den.aspects.miniflux
       den.aspects.romm
       den.aspects.forgejo
+      den.aspects.chrony
 
       # Hardware
       den.aspects.intel-cpu
