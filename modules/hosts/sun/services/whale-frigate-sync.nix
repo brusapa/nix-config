@@ -9,7 +9,7 @@
     let
       local-path = "/mnt/satassd/whale-frigate-sync";
       local-user = "whale-frigate-sync";
-      remote-host = "sonabia.brusapa.com";
+      remote-host = "saturn.brusapa.com";
       remote-user = "sun-frigate-sync";
       remote-path = "/mnt/hdd1/frigate_storage/recordings";
     in
