@@ -52,8 +52,6 @@
           ];
         };
 
-        # Add EC sensors for asus motherboards
-        boot.extraModulePackages = with config.boot.kernelPackages; [ asus-ec-sensors ];
         environment.systemPackages = with pkgs; [
           lm_sensors
           furmark
