@@ -1,19 +1,15 @@
 {
-  den.aspects.sun.nixos =
+  # Gluetun VPN container. Other servarr containers join its network
+  # namespace (--network=container:servarr-vpn) and publish their ports here.
+  den.aspects.servarr-vpn.nixos =
     { config, ... }:
     let
-      vars = {
-        config-path = "/var/lib/gluetun";
-      };
+      config-path = "/var/lib/gluetun";
     in
     {
-      # Import the needed secrets
+      # Read from the host's default sops file
       sops = {
-        secrets = {
-          "servarr-gluetun/wireguard-private-key" = {
-            sopsFile = ../../secrets.yaml;
-          };
-        };
+        secrets."servarr-gluetun/wireguard-private-key" = { };
         templates."servarr-vpn-secrets.env" = {
           content = ''
             WIREGUARD_PRIVATE_KEY=${config.sops.placeholder."servarr-gluetun/wireguard-private-key"}
@@ -22,7 +18,7 @@
       };
 
       systemd.tmpfiles.rules = [
-        "d ${vars.config-path} 0750 root root -"
+        "d ${config-path} 0750 root root -"
       ];
 
       virtualisation.oci-containers.containers.servarr-vpn = {
@@ -38,7 +34,7 @@
         ];
 
         volumes = [
-          "${vars.config-path}:/gluetun"
+          "${config-path}:/gluetun"
         ];
 
         environment = {

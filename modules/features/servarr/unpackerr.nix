@@ -25,7 +25,8 @@
           };
         };
 
-        # Create configuration directory
+        # Create configuration directory. Runs as the download client user, which
+        # owns the downloads it extracts.
         systemd.tmpfiles.rules = [
           "d ${configurationDirectory} 0755 ${config.users.users.qbittorrent.name} ${config.users.groups.media.name}"
         ];
@@ -38,7 +39,7 @@
 
           volumes = [
             "${configurationDirectory}:/config"
-            "/zstorage/media/torrents:/downloads"
+            "${config.servarr.downloadsDir}:/downloads"
           ];
 
           environmentFiles = [
