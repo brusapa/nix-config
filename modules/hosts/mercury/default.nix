@@ -38,6 +38,9 @@
       # Unique host identifier used for ZFS
       networking.hostId = "46b34875";
 
+      # Release this host was installed with. Don't change it on upgrades.
+      system.stateVersion = "24.05";
+
       # Use fan control
       hardware.fw-fanctrl.enable = true;
     };

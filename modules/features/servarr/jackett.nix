@@ -27,7 +27,10 @@
         ];
 
         virtualisation.oci-containers.containers = {
-          servarr-vpn.ports = lib.mkAfter [ "${toString vars.port}:${toString vars.port}/tcp" ];
+          # Only Caddy on this host needs it
+          servarr-vpn.ports = lib.mkAfter [
+            "127.0.0.1:${toString vars.port}:${toString vars.port}/tcp"
+          ];
 
           jackett = {
             # update-image: ^[0-9]+\.[0-9]+\.[0-9]+$

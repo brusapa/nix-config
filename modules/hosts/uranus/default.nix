@@ -20,6 +20,7 @@
 
       # Hardware
       den.aspects.intel-cpu
+      den.aspects.smart
     ];
 
     nixos = {

@@ -40,9 +40,9 @@
 
           sops.secrets."mqtt/mosquitto-password" = { };
 
-          # Generate TLS certificates
-          users.groups.acme.members = [ "mosquitto" ];
+          # Generate TLS certificates, readable only by mosquitto
           security.acme.certs."${cfg.subdomain}.${config.reverseProxy.baseDomain}" = {
+            group = "mosquitto";
             reloadServices = [
               "mosquitto"
             ];
