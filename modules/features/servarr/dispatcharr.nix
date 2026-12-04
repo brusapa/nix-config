@@ -16,7 +16,7 @@
       virtualisation.oci-containers.containers = {
         dispatcharr = {
           # update-image: ^[0-9]+\.[0-9]+\.[0-9]+$
-          image = "ghcr.io/dispatcharr/dispatcharr:0.33.0";
+          image = "ghcr.io/dispatcharr/dispatcharr:0.34.1";
 
           ports = [
             "127.0.0.1:${toString dispatcharr-port}:9191"
