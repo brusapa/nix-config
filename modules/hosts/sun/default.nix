@@ -70,7 +70,11 @@
 
       # ZFS related options
       zfs = {
-        extraPools = [ "zstorage" ];
+        extraPools = [
+          "zstorage"
+          # Local disk with the backups of zstorage (backup-to-saturn)
+          "zsaturn"
+        ];
         autoSnapshots = [
           {
             pool = "zstorage";
@@ -87,6 +91,19 @@
           ../uranus/zfspuller-key.pub
         ];
       };
+      # Only unlock zstorage's encryption roots at boot (keylocation is a key
+      # file). The raw-received backups in zsaturn (zsaturn/sun/*) have their
+      # own keys (keylocation=prompt) and must stay locked. Add any new
+      # encryption root of zstorage here.
+      boot.zfs.requestEncryptionCredentials = map (dataset: "zstorage/${dataset}") [
+        "internal-backups"
+        "jupiter-immich"
+        "jupiter-users"
+        "media"
+        "paperless"
+        "photos"
+        "users"
+      ];
       # Unique host identifier used for ZFS
       networking.hostId = "696795a0";
 
