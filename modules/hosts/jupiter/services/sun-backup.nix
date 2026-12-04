@@ -29,6 +29,16 @@
         enable = true;
         sshKey = config.sops.secrets."zfspuller-private-key".path;
         interval = "*-*-* *:15:00";
+        localTargetAllow = [
+          "canmount"
+          "change-key"
+          "compression"
+          "create"
+          "mount"
+          "mountpoint"
+          "receive"
+          "rollback"
+        ];
         commands = lib.listToAttrs (
           map (dataset: {
             name = "backup-sun-${dataset}";
@@ -36,7 +46,8 @@
               source = "${sourceRemote}/${dataset}";
               target = "zleioa/sun/${dataset}";
               sendOptions = "w";
-              recvOptions = "u";
+              # u: don't mount on receive; canmount=noauto: don't mount at boot (zfs mount -a)
+              recvOptions = "u o canmount=noauto";
               extraArgs = [
                 # Tell syncoid not to create its own snapshots; rely on sanoid
                 "--no-sync-snap"
