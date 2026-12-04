@@ -1,3 +1,4 @@
+{ self, ... }:
 {
   den.aspects.uranus.nixos =
     { lib, config, ... }:
@@ -24,6 +25,8 @@
           };
         };
       };
+
+      programs.ssh.knownHosts."sun.brusapa.com".publicKeyFile = self + "/modules/hosts/sun/host-key.pub";
 
       services.syncoid = {
         enable = true;

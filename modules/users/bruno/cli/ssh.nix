@@ -3,10 +3,14 @@
     { lib, ... }:
     let
       myHosts = [
+        "jupiter"
+        "mars"
+        "mercury"
+        "pluto"
+        "saturn"
         "sun"
         "uranus"
-        "mars"
-        "jupiter"
+        "venus"
       ];
     in
     {

@@ -71,12 +71,10 @@ jobs:
           fi
           nix build --no-link "$attr"
           if [ "$GITHUB_EVENT_NAME" = push ]; then
-            # Comprobación 1: el token llega al script
             if [ -z "$ATTIC_TOKEN" ]; then
-              echo "::error::ATTIC_TOKEN vacío en este step"
+              echo "::error::The ATTIC_TOKEN secret is not set"
               exit 1
             fi
-            echo "ATTIC_TOKEN presente (${#ATTIC_TOKEN} caracteres)"
             nix run nixpkgs#attic-client -- login brusapa https://attic.external.brusapa.com "$ATTIC_TOKEN"
             nix run nixpkgs#attic-client -- push brusapa:nix-config "$out"
           fi
