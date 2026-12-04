@@ -23,7 +23,8 @@
 
       virtualisation.oci-containers.containers = {
         servarr-vpn = {
-          ports = lib.mkAfter [ "${toString webui-port}:${toString webui-port}/tcp" ];
+          # Only Caddy on this host needs the web UI
+          ports = lib.mkAfter [ "127.0.0.1:${toString webui-port}:${toString webui-port}/tcp" ];
           environment = {
             VPN_PORT_FORWARDING_UP_COMMAND = ''
               /bin/sh -c 'wget -O- -nv --retry-connrefused --post-data "json={\"listen_port\":{{PORT}},\"current_network_interface\":\"{{VPN_INTERFACE}}\",\"random_port\":false,\"upnp\":false}" http://127.0.0.1:${toString webui-port}/api/v2/app/setPreferences'
@@ -59,6 +60,13 @@
           ];
         };
       };
+
+      # Don't download to the root filesystem if a download disk isn't mounted
+      systemd.services."${config.virtualisation.oci-containers.backend}-${service-name}".unitConfig.RequiresMountsFor =
+        [
+          downloadPath
+          temporalDownloadPath
+        ];
 
       reverseProxy.hosts.${service-name}.httpPort = webui-port;
     };

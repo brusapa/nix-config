@@ -56,7 +56,7 @@
 
             # Mail options
             smtp-sender-addr = "127.0.0.1:25";
-            smtp-sender-from = "ntfy@$brusapa.com";
+            smtp-sender-from = "ntfy@brusapa.com";
             # Incoming email
             #smtp-server-listen = ":2525";
             #smtp-server-domain = "example.com";

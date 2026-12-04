@@ -38,6 +38,9 @@
         # Unique host identifier used for ZFS
         networking.hostId = "d071c3fc";
 
+        # Release this host was installed with. Don't change it on upgrades.
+        system.stateVersion = "26.05";
+
         # Enable Wake On Lan
         networking.interfaces.eno1.wakeOnLan.enable = true;
       };

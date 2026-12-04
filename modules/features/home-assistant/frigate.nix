@@ -74,6 +74,8 @@
 
             ports = [
               "127.0.0.1:${toString cfg.port}:8971/tcp"
+              # RTSP restream, open to the LAN on purpose to watch the cameras
+              # from other devices. Published ports bypass the NixOS firewall.
               "8554:8554/tcp"
               "8555:8555/tcp"
               "8555:8555/udp"
@@ -88,6 +90,10 @@
               "--security-opt=seccomp=unconfined" # Allow iGPU usage access
             ];
           };
+
+          # Don't record to the root filesystem if the media disk isn't mounted
+          systemd.services."${config.virtualisation.oci-containers.backend}-frigate".unitConfig.RequiresMountsFor =
+            [ cfg.media-path ];
 
           reverseProxy.hosts.frigate.httpsPort = cfg.port;
 

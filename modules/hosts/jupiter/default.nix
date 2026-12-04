@@ -25,6 +25,7 @@
       # Hardware
       den.aspects.amd-cpu
       den.aspects.apcupsd
+      den.aspects.smart
     ];
 
     nixos = {

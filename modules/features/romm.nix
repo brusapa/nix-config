@@ -56,6 +56,7 @@
           "d ${config-path}/config 0750 1000 1000 -"
           "d ${config-path}/library 0770 1000 1000 -"
           "d ${config-path}/assets 0750 1000 1000 -"
+          # Owned by the image's mysql user (999), which MariaDB runs as
           "d ${config-path}/db 0750 999 999 -"
         ];
 
@@ -63,7 +64,6 @@
           romm-db = {
             # update-image: ^[0-9]+\.[0-9]+\.[0-9]+$
             image = "mariadb:12.3.4";
-            user = "${toString config.users.users.romm.uid}:${toString config.users.groups.romm.gid}";
             volumes = [
               "${config-path}/db:/var/lib/mysql"
             ];

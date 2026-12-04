@@ -93,14 +93,6 @@
             UN_RADARR_0_DELETE_DELAY = "5m";
             UN_RADARR_0_DELETE_ORIG = "false";
             UN_RADARR_0_SYNCTHING = "false";
-            ## Lidarr Settings
-            UN_LIDARR_0_URL = "http://lidarr.${config.reverseProxy.baseDomain}";
-            UN_LIDARR_0_PATHS_0 = "/downloads/lidarr";
-            UN_LIDARR_0_PROTOCOLS = "torrent";
-            UN_LIDARR_0_TIMEOUT = "10s";
-            UN_LIDARR_0_DELETE_DELAY = "5m";
-            UN_LIDARR_0_DELETE_ORIG = "false";
-            UN_LIDARR_0_SYNCTHING = "false";
           };
         };
       };

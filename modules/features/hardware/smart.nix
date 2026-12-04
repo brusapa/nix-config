@@ -10,14 +10,9 @@
           smartmontools # SMART cli support
         ];
 
-        # SMART checks
-        services.smartd = {
-          enable = true;
-          notifications = {
-            # TODO: Enable only when mail is working
-            mail.enable = true;
-          };
-        };
+        # SMART checks. Mail notifications are on by default only on hosts with
+        # a sendmail (mail-server aspect); elsewhere they only go to the journal.
+        services.smartd.enable = true;
       };
   };
 }

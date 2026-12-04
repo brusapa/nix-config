@@ -25,11 +25,15 @@
       # Hardware
       den.aspects.intel-cpu
       den.aspects.apcupsd
+      den.aspects.smart
     ];
 
     nixos = {
       # Unique host identifier used for ZFS
       networking.hostId = "51a04533";
+
+      # Release this host was installed with. Don't change it on upgrades.
+      system.stateVersion = "26.05";
 
       sops.defaultSopsFile = ./secrets.yaml;
 

@@ -45,22 +45,27 @@
       den.aspects.intel-cpu
       den.aspects.intel-gpu-hw-acceleration
       den.aspects.apcupsd
+      den.aspects.smart
     ];
 
     nixos = {
 
-      # Mount internal backup and sata ssd disks
+      # Mount internal backup and sata ssd disks. nofail: boot even if one of
+      # them is missing; the services that use them wait for the mount instead
+      # (RequiresMountsFor).
       environment.etc."crypttab".text = ''
-        cryptbackup /dev/disk/by-id/nvme-CT4000P3SSD8_2336E8744EB7-part1 /root/internalBackup.key
-        cryptsatassd /dev/disk/by-id/ata-SanDisk_SDSSDH3_2T00_23212E800066 /root/satassd.key
+        cryptbackup /dev/disk/by-id/nvme-CT4000P3SSD8_2336E8744EB7-part1 /root/internalBackup.key nofail
+        cryptsatassd /dev/disk/by-id/ata-SanDisk_SDSSDH3_2T00_23212E800066 /root/satassd.key nofail
       '';
       fileSystems."/mnt/internalBackup" = {
         device = "/dev/mapper/cryptbackup";
         fsType = "ext4";
+        options = [ "nofail" ];
       };
       fileSystems."/mnt/satassd" = {
         device = "/dev/mapper/cryptsatassd";
         fsType = "ext4";
+        options = [ "nofail" ];
       };
 
       # ZFS related options

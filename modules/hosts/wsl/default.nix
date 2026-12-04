@@ -13,6 +13,9 @@
     ];
 
     nixos = {
+      # Release this host was installed with. Don't change it on upgrades.
+      system.stateVersion = "24.05";
+
       # Enable USBIP passthrough and auto-attach for yubikey
       wsl.usbip = {
         enable = true;
