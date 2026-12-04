@@ -29,12 +29,6 @@
         };
       };
 
-      # Used to advertise the shares to windows hosts
-      services.samba-wsdd = {
-        enable = false;
-        openFirewall = true;
-      };
-
       # Annnounce the server to MacOS clients (Bonjour/mDNS)
       services.avahi = {
         enable = true;

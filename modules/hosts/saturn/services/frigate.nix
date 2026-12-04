@@ -3,7 +3,6 @@
   den.aspects.saturn = {
     includes = [
       den.aspects.frigate
-      den.aspects.mqtt
     ];
 
     nixos =

@@ -63,7 +63,7 @@
         networking.firewall.allowedTCPPorts = [ 1400 ];
 
         services.matterjs-server = {
-          # fija explícitamente la dirección y el puerto que espera tu HA (ws://…:5580/ws)
+          # Interface where the Matter devices live (IoT VLAN)
           extraArgs = [
             "--primary-interface"
             "iotVlan"
