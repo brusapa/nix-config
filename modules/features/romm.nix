@@ -63,7 +63,7 @@
         virtualisation.oci-containers.containers = {
           romm-db = {
             # update-image: ^[0-9]+\.[0-9]+\.[0-9]+$
-            image = "mariadb:12.3.4";
+            image = "docker.io/library/mariadb:12.3.4";
             volumes = [
               "${config-path}/db:/var/lib/mysql"
             ];
