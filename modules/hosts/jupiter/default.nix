@@ -35,6 +35,13 @@
           "zleioa"
         ];
       };
+      # Only unlock the pools' own encryption roots at boot. The raw-received
+      # sun backups (zleioa/sun/*) have their own keys (keylocation=prompt)
+      # and must stay locked, so they are left out.
+      boot.zfs.requestEncryptionCredentials = [
+        "znvme"
+        "zleioa"
+      ];
       # Unique host identifier used for ZFS
       networking.hostId = "e5501645";
 
