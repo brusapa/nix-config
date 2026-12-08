@@ -36,22 +36,6 @@
         ...
       }:
       {
-        # TODO: Replace the following with the disko config
-        fileSystems."/" = {
-          device = "/dev/disk/by-uuid/7ab38f8e-d1e3-48be-9e34-89ba94380a2d";
-          fsType = "ext4";
-        };
-        boot.initrd.luks.devices."cryptroot".device =
-          "/dev/disk/by-uuid/cdba122e-11e0-4d6a-8bd6-3c7a0bd47b3a";
-        fileSystems."/boot" = {
-          device = "/dev/disk/by-uuid/AB24-BEBF";
-          fsType = "vfat";
-          options = [
-            "fmask=0022"
-            "dmask=0022"
-          ];
-        };
-
         environment.systemPackages = with pkgs; [
           lm_sensors
           furmark
@@ -61,7 +45,7 @@
         networking.hostId = "c66a2250";
 
         # Release this host was installed with. Don't change it on upgrades.
-        system.stateVersion = "24.05";
+        system.stateVersion = "26.11";
 
         # Enable Wake On Lan
         networking.interfaces.eno1.wakeOnLan.enable = true;
@@ -94,5 +78,7 @@
           };
         };
       };
+
+    homeManager.home.stateVersion = "26.11";
   };
 }
