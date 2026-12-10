@@ -1,10 +1,10 @@
 {
-  den.aspects.sun.nixos = {
+  den.aspects.sun.nixos = { host, ... }: {
     systemd.network = {
       wait-online = {
         anyInterface = false;
         extraArgs = [
-          "--interface=lan2s1g"
+          "--interface=${host.wanInterface}"
           "--interface=iotVlan"
           "--interface=cctvVlan"
         ];

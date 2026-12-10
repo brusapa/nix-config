@@ -8,6 +8,7 @@
       ramon = { };
     };
     swapSizeGiB = 32;
+    wanInterface = "lan2s1g";
   };
 
   den.aspects.sun = {

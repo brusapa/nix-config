@@ -26,6 +26,11 @@
         };
       };
       networking.firewall.interfaces."podman*".allowedUDPPorts = [ 53 ];
+      # No oifname: containers must also reach other networks of the host
+      # (e.g. Frigate -> cameras in the CCTV VLAN)
+      networking.firewall.extraForwardRules = lib.optionalString config.networking.firewall.filterForward ''
+        iifname "podman*" accept comment "Podman containers"
+      '';
     };
   };
 }
