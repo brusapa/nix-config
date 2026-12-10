@@ -3,7 +3,7 @@ keys:
     - &bruno 1D7C28419079D3FED5DFF21CBD6743DAE6ABDF36
   - &hosts:
     - &sun age1uac49mthsp8vy8aeus5p00p55eeqvc24tpty7uru2dav9vl54gqsltp2y3
-    - &mars age14lqjdh9v8x52hh4308xes87g3c5hrzuqrtpe2eq6qm8qpcz5r4dqlh7wm3
+    - &mars age15se8cqvge3k5kh8pk8hhaxsn5uetxtrwzgx34es4wutemqdr2scs69643c
     - &mercury age1wyeym84q5xcpv3a2fq09nw68fvuqv6s47a3uvamcellx836r7usqwyrhre
     - &wsl age1aa2wdywz3tw89jfu8xscyfryauq62pt85829ge8qptcey2u2tf0qrc574w
     - &uranus age1e558626r86ckk0uw38ap6xcntna3ekptr456v0hvmd5kzd706slquwdzqs
