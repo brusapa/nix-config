@@ -1,10 +1,10 @@
 {
-  den.aspects.saturn.nixos = {
+  den.aspects.saturn.nixos = { host, ... }: {
     systemd.network = {
       wait-online = {
         anyInterface = false;
         extraArgs = [
-          "--interface=eno1"
+          "--interface=${host.wanInterface}"
           "--interface=iotVlan"
           "--interface=cctvVlan"
         ];
@@ -13,9 +13,9 @@
         IPv4Forwarding = true;
       };
       links = {
-        "10-eno1" = {
+        "10-${host.wanInterface}" = {
           matchConfig.MACAddress = "d8:43:ae:2a:f8:10";
-          linkConfig.Name = "eno1";
+          linkConfig.Name = host.wanInterface;
         };
       };
 
@@ -43,8 +43,8 @@
       };
 
       networks = {
-        "10-eno1" = {
-          matchConfig.Name = "eno1";
+        "10-${host.wanInterface}" = {
+          matchConfig.Name = host.wanInterface;
           networkConfig = {
             DHCP = "yes";
             VLAN = [

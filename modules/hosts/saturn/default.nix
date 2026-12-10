@@ -4,6 +4,7 @@
     role = "server";
     users.bruno = { };
     swapSizeGiB = 32;
+    wanInterface = "lanDefault";
   };
 
   den.aspects.saturn = {

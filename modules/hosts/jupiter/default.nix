@@ -6,6 +6,7 @@
       bruno = { };
     };
     swapSizeGiB = 32;
+    wanInterface = "lanDefault";
   };
 
   den.aspects.jupiter = {
