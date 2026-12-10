@@ -5,7 +5,7 @@
   };
 
   den.aspects.sun.nixos =
-    { pkgs, ... }:
+    { pkgs, host, ... }:
 
     let
       containerName = "claude-sbx";
@@ -150,7 +150,7 @@
       networking.nat = {
         enable = true;
         internalInterfaces = [ "ve-${containerName}" ];
-        externalInterface = "lan2s1g";
+        externalInterface = host.wanInterface;
       };
     };
 }

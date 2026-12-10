@@ -6,6 +6,14 @@
     ];
 
     nixos = { lib, ... }: {
+      # Forwarding is on (Tailscale exit node, NAT for containers), so filter
+      # it. Otherwise a host with legs in several networks (e.g. the IoT and
+      # CCTV VLANs) routes between them.
+      # Each aspect that needs forwarding allows its own traffic in
+      # networking.firewall.extraForwardRules (tailscale-server, containers,
+      # networking.nat).
+      networking.firewall.filterForward = true;
+
       # Power management
       powerManagement = {
         cpuFreqGovernor = "powersave";
