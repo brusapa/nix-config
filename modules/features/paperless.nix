@@ -67,15 +67,13 @@
           };
 
           # Create backup directory if it does not exist
-          systemd.tmpfiles.rules = [
-            "d ${cfg.backupPath} 0755 ${config.services.paperless.user} ${config.services.paperless.user} -"
-          ];
+          systemd.tmpfiles.rules = lib.optional (
+            cfg.backupPath != null
+          ) "d ${cfg.backupPath} 0755 ${config.services.paperless.user} ${config.services.paperless.user} -";
 
           services.paperless = {
             enable = true;
-            dataDir = "/zstorage/paperless";
             settings = {
-              PAPERLESS_ADMIN_USER = "bruno";
               # PAPERLESS_OCR_LANGUAGE = "spa+eus+eng"; # Removed due to long building times
               PAPERLESS_URL = "https://${cfg.subdomain}.${config.reverseProxy.baseDomain}";
               PAPERLESS_APPS = "allauth.socialaccount.providers.openid_connect";

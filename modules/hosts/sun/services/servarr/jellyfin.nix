@@ -47,6 +47,8 @@
         enable = true;
         openFirewall = true;
       };
+      # HW acceleration with the Intel iGPU (VA-API driver)
+      systemd.services.jellyfin.environment.LIBVA_DRIVER_NAME = "iHD";
 
       services.jellarr = {
         enable = true;
