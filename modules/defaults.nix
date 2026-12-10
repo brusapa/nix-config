@@ -73,7 +73,7 @@
               "flakes"
             ];
             substituters = [
-              "http://sun.bruspa.com:6732/nix-config"
+              "http://sun.brusapa.com:6732/nix-config"
             ];
             trusted-public-keys = [
               "nix-config:YSP7WGWUIMS9r389BSYkvixG2mlZMD7l8i6enP7Ms4M="
