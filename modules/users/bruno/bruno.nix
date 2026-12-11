@@ -38,7 +38,6 @@
         uid = 1000;
         extraGroups = ifGroupExist [
           "users"
-          "docker"
           "downloads"
           "dialout"
           "gamemode"
@@ -48,7 +47,6 @@
           "lp"
           "multimedia"
           "networkmanager"
-          "podman"
           "romm"
           "scanner"
           "ssh-login"

@@ -53,8 +53,8 @@ jobs:
           # without a token, including pull requests from forks
           extra-conf: |
             build-dir = /nix/build
-            extra-substituters = http://sun.brusapa.com:6732/nix-config https://cache.numtide.com
-            extra-trusted-public-keys = nix-config:YSP7WGWUIMS9r389BSYkvixG2mlZMD7l8i6enP7Ms4M= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
+            extra-substituters = http://sun.brusapa.com:6732/nix-config
+            extra-trusted-public-keys = nix-config:YSP7WGWUIMS9r389BSYkvixG2mlZMD7l8i6enP7Ms4M=
 
       # Ephemeral node with tag:ci, which the tailnet policy only lets reach
       # sun:6732. Skipped for fork PRs, which get no OIDC token.
@@ -72,29 +72,48 @@ jobs:
       # instead of passing on the toplevel alone. If the caches can't be
       # queried, dry-run lists builds and the host is built as usual.
       - name: Build ${{ matrix.host }}
+        id: build
         env:
           HOST: ${{ matrix.host }}
-          ATTIC_ENDPOINT: http://sun.brusapa.com:6732
-          ATTIC_TOKEN: ${{ secrets.ATTIC_TOKEN }}
         run: |
           attr=".#nixosConfigurations.$HOST.config.system.build.toplevel"
           out=$(nix eval --raw "$attr.outPath")
-          if ! nix build --dry-run --no-link "$attr" 2>&1 | grep -q 'will be built'; then
+          echo "out=$out" >> "$GITHUB_OUTPUT"
+
+          # A failing dry run fails the job instead of passing as "nothing
+          # to build". Skip only if it lists fetches and no builds, so a
+          # change in Nix's wording builds instead of skipping every host.
+          if ! plan=$(nix build --dry-run --no-link "$attr" 2>&1); then
+            echo "$plan"
+            echo "::error::$HOST: nix build --dry-run failed"
+            exit 1
+          fi
+          if ! grep -q 'will be built' <<<"$plan" && grep -q 'will be fetched' <<<"$plan"; then
             echo "$HOST: every path is available from the caches ($out), skipping build"
             exit 0
           fi
           nix build --no-link "$attr"
+          echo "built=true" >> "$GITHUB_OUTPUT"
 
-          [ "$GITHUB_EVENT_NAME" = push ] || exit 0
+      # Separate step so the token is not in the environment of the build,
+      # which evaluates and builds pull request code
+      - name: Push ${{ matrix.host }} to attic
+        if: github.event_name == 'push' && steps.build.outputs.built == 'true'
+        env:
+          OUT: ${{ steps.build.outputs.out }}
+          ATTIC_ENDPOINT: http://sun.brusapa.com:6732
+          ATTIC_TOKEN: ${{ secrets.ATTIC_TOKEN }}
+        run: |
           if [ -z "$ATTIC_TOKEN" ]; then
             echo "::error::The ATTIC_TOKEN secret is not set"; exit 1
           fi
           tailscale ping -c 3 sun || true   # logs whether it's direct or via DERP
-          attic() { nix run nixpkgs#attic-client -- "$@"; }
+          # nixpkgs from flake.lock, not the unpinned registry entry
+          attic() { nix run --inputs-from . nixpkgs#attic-client -- "$@"; }
           attic login brusapa "$ATTIC_ENDPOINT" "$ATTIC_TOKEN"
           # attic push is idempotent: each retry only uploads what's missing
           for i in 1 2 3 4; do
-            attic push -j 2 brusapa:nix-config "$out" && exit 0
+            attic push -j 2 brusapa:nix-config "$OUT" && exit 0
             echo "::warning::attic push attempt $i failed, retrying"
             sleep $((i * 30))
           done
