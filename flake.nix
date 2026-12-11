@@ -25,11 +25,6 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-    hermes-agent.url = "github:NousResearch/hermes-agent/v0.23.4";
-    hermes-official-plugins = {
-      url = "github:NousResearch/hermes-official-plugins/968160cec673d7c41b225e51604cc47048ceca8f";
-      flake = false;
-    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -40,7 +35,6 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    llm-agents.url = "github:numtide/llm-agents.nix";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nixos-wsl = {
