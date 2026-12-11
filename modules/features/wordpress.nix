@@ -58,19 +58,32 @@
 
           # Red podman dedicada por instancia, para que la BD de una
           # instancia no sea alcanzable desde otra.
-          systemd.services = lib.mapAttrs' (
+          # The containers require it: started on their own (e.g. after a
+          # failure or by hand) they would otherwise miss the network
+          systemd.services = lib.concatMapAttrs (
             name: inst:
-            lib.nameValuePair "podman-network-wp-${name}" {
-              serviceConfig.Type = "oneshot";
-              wantedBy = [ "multi-user.target" ];
-              before = [
-                "podman-wp-${name}.service"
-                "podman-wp-${name}-db.service"
-              ];
-              script = ''
-                ${pkgs.podman}/bin/podman network exists wp-${name} || \
-                  ${pkgs.podman}/bin/podman network create wp-${name}
-              '';
+            let
+              podman = "${config.virtualisation.podman.package}/bin/podman";
+              network = "podman-network-wp-${name}.service";
+              requireNetwork = {
+                requires = [ network ];
+                after = [ network ];
+              };
+            in
+            {
+              "podman-network-wp-${name}" = {
+                serviceConfig = {
+                  Type = "oneshot";
+                  RemainAfterExit = true;
+                };
+                wantedBy = [ "multi-user.target" ];
+                script = ''
+                  ${podman} network exists wp-${name} || \
+                    ${podman} network create wp-${name}
+                '';
+              };
+              "podman-wp-${name}" = requireNetwork;
+              "podman-wp-${name}-db" = requireNetwork;
             }
           ) cfg;
 
