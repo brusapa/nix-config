@@ -13,7 +13,7 @@
   };
 
   den.aspects.sun.nixos =
-    { config, ... }:
+    { config, host, ... }:
 
     let
       # ── Topology ────────────────────────────────────────────────────────
@@ -154,7 +154,7 @@
 
             # Toda salida restante debe ir por la WAN prevista.
             iifname { "${gw.veth}", "${ex.veth}" } \
-              oifname != "lan2s1g" drop
+              oifname != "${host.wanInterface}" drop
           }
 
           chain input {
@@ -194,7 +194,7 @@
           gw.veth
           ex.veth
         ];
-        externalInterface = "lan2s1g";
+        externalInterface = host.wanInterface;
       };
 
       # ══ Gateway container ═══════════════════════════════════════════════

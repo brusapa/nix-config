@@ -4,6 +4,7 @@
     role = "server";
     users.bruno = { };
     swapSizeGiB = 2;
+    wanInterface = "ens3";
   };
 
   den.aspects.pluto = {

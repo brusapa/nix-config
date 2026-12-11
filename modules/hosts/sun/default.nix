@@ -8,6 +8,7 @@
       ramon = { };
     };
     swapSizeGiB = 32;
+    wanInterface = "lan2s1g";
   };
 
   den.aspects.sun = {
@@ -109,14 +110,15 @@
 
       sops.defaultSopsFile = ./secrets.yaml;
 
-      users.groups.media = {
-        gid = 169;
-        members = [ "bruno" ];
-      };
+      # NTP server for the LAN
+      chrony.allowedNetworks = [ "10.80.0.0/16" ];
 
-      systemd.tmpfiles.rules = [
-        "d /zstorage/media 2775 root media - -"
-      ];
+      # Servarr stack
+      users.groups.media.members = [ "bruno" ];
+      servarr = {
+        mediaDir = "/zstorage/media";
+        incompleteDir = "/mnt/internalBackup/downloads/torrent";
+      };
 
       # Immich configuration
       services.immich.mediaLocation = "/zstorage/photos";
@@ -125,6 +127,10 @@
       paperless = {
         enableGmail = true;
         backupPath = "/zstorage/internal-backups/paperless";
+      };
+      services.paperless = {
+        dataDir = "/zstorage/paperless";
+        settings.PAPERLESS_ADMIN_USER = "bruno";
       };
 
       reverseProxy = {

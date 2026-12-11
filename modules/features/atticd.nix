@@ -56,6 +56,9 @@
             reverse_proxy http://127.0.0.1:${toString port}
           '';
         };
+
+        # Allow raw access through tailscale
+        networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ port ];
       };
   };
 }

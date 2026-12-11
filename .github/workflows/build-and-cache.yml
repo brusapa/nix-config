@@ -32,8 +32,12 @@ jobs:
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    permissions:
+      contents: read
+      id-token: write
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         host: ${{ fromJson(needs.check.outputs.hosts) }}
     steps:
@@ -49,35 +53,52 @@ jobs:
           # without a token, including pull requests from forks
           extra-conf: |
             build-dir = /nix/build
-            extra-substituters = https://attic.external.brusapa.com/nix-config https://cache.numtide.com https://hermes-agent.cachix.org
+            extra-substituters = http://sun.brusapa.com:6732/nix-config https://cache.numtide.com https://hermes-agent.cachix.org
             extra-trusted-public-keys = nix-config:YSP7WGWUIMS9r389BSYkvixG2mlZMD7l8i6enP7Ms4M= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= hermes-agent.cachix.org-1:jN3pjR50Mxi4SESKC/FIMNM6/LCosvPk2VUwzVvebzU=
 
-      # The store path hash covers the host's whole configuration and inputs,
-      # so if the cache has it, this exact system was already built and
-      # cached by a previous master run. Skip it instead of downloading the
-      # whole closure (several GiB) just to confirm it builds. If the cache
-      # can't be queried, path-info fails and the host is built as usual.
+      # Ephemeral node with tag:ci, which the tailnet policy only lets reach
+      # sun:6732. Skipped for fork PRs, which get no OIDC token.
+      - uses: tailscale/github-action@v4
+        if: ${{ !github.event.pull_request.head.repo.fork }}
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:ci
+          ping: sun
+
+      # Skip the build only if Nix would not have to build anything: every
+      # path of the closure is in some substituter. A partial attic push
+      # leaves paths to build, so the host is rebuilt and pushed again
+      # instead of passing on the toplevel alone. If the caches can't be
+      # queried, dry-run lists builds and the host is built as usual.
       - name: Build ${{ matrix.host }}
         env:
           HOST: ${{ matrix.host }}
-          CACHE: https://attic.external.brusapa.com/nix-config
+          ATTIC_ENDPOINT: http://sun.brusapa.com:6732
           ATTIC_TOKEN: ${{ secrets.ATTIC_TOKEN }}
         run: |
           attr=".#nixosConfigurations.$HOST.config.system.build.toplevel"
           out=$(nix eval --raw "$attr.outPath")
-          if nix path-info --store "$CACHE" "$out" >/dev/null 2>&1; then
-            echo "$HOST is already in the cache ($out), skipping build"
+          if ! nix build --dry-run --no-link "$attr" 2>&1 | grep -q 'will be built'; then
+            echo "$HOST: every path is available from the caches ($out), skipping build"
             exit 0
           fi
           nix build --no-link "$attr"
-          if [ "$GITHUB_EVENT_NAME" = push ]; then
-            if [ -z "$ATTIC_TOKEN" ]; then
-              echo "::error::The ATTIC_TOKEN secret is not set"
-              exit 1
-            fi
-            nix run nixpkgs#attic-client -- login brusapa https://attic.external.brusapa.com "$ATTIC_TOKEN"
-            nix run nixpkgs#attic-client -- push brusapa:nix-config "$out"
+
+          [ "$GITHUB_EVENT_NAME" = push ] || exit 0
+          if [ -z "$ATTIC_TOKEN" ]; then
+            echo "::error::The ATTIC_TOKEN secret is not set"; exit 1
           fi
+          tailscale ping -c 3 sun || true   # logs whether it's direct or via DERP
+          attic() { nix run nixpkgs#attic-client -- "$@"; }
+          attic login brusapa "$ATTIC_ENDPOINT" "$ATTIC_TOKEN"
+          # attic push is idempotent: each retry only uploads what's missing
+          for i in 1 2 3 4; do
+            attic push -j 2 brusapa:nix-config "$out" && exit 0
+            echo "::warning::attic push attempt $i failed, retrying"
+            sleep $((i * 30))
+          done
+          echo "::error::attic push failed after 4 attempts"; exit 1
 
   # Single required status check for branch protection, independent of the
   # host list. Fails if any host build failed or was skipped.
