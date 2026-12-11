@@ -17,21 +17,6 @@
             }
           ];
         };
-        attic = {
-          auth = {
-            sso-enabled = false;
-          };
-          full-domain = "attic.external.brusapa.com";
-          name = "Attic Sun";
-          protocol = "http";
-          targets = [
-            {
-              hostname = "localhost";
-              method = "http";
-              port = 6732;
-            }
-          ];
-        };
         immich = {
           enabled = false;
           auth = {
