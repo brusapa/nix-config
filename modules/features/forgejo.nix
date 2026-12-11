@@ -28,6 +28,9 @@
           repository = {
             DEFAULT_PRIVATE = "private";
           };
+          service = {
+            DISABLE_REGISTRATION = true;
+          };
         };
       };
 

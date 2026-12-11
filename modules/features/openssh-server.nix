@@ -12,6 +12,8 @@
         settings = {
           PermitRootLogin = "no";
           PasswordAuthentication = false;
+          # Otherwise PAM still asks for the password (UsePAM is on)
+          KbdInteractiveAuthentication = false;
           AllowGroups = [ "ssh-login" ];
           AllowTcpForwarding = true;
           AllowAgentForwarding = true;
