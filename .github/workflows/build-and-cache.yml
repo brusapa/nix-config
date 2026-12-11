@@ -53,8 +53,8 @@ jobs:
           # without a token, including pull requests from forks
           extra-conf: |
             build-dir = /nix/build
-            extra-substituters = http://sun.brusapa.com:6732/nix-config https://cache.numtide.com https://hermes-agent.cachix.org
-            extra-trusted-public-keys = nix-config:YSP7WGWUIMS9r389BSYkvixG2mlZMD7l8i6enP7Ms4M= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= hermes-agent.cachix.org-1:jN3pjR50Mxi4SESKC/FIMNM6/LCosvPk2VUwzVvebzU=
+            extra-substituters = http://sun.brusapa.com:6732/nix-config https://cache.numtide.com
+            extra-trusted-public-keys = nix-config:YSP7WGWUIMS9r389BSYkvixG2mlZMD7l8i6enP7Ms4M= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
 
       # Ephemeral node with tag:ci, which the tailnet policy only lets reach
       # sun:6732. Skipped for fork PRs, which get no OIDC token.
