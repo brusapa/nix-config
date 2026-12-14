@@ -127,7 +127,7 @@
               in
               lib.nameValuePair "wp-${name}" {
                 # update-image: ^[0-9]+\.[0-9]+\.[0-9]+-php8\.5$
-                image = "docker.io/library/wordpress:7.1.5-php8.5";
+                image = "docker.io/library/wordpress:7.2.0-php8.5";
                 dependsOn = [ "wp-${name}-db" ];
                 volumes = [
                   "/var/lib/wordpress/${name}/html:/var/www/html"

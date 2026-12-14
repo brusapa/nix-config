@@ -35,7 +35,7 @@
           user = "${toString config.users.users.qbittorrent.uid}:${toString config.users.groups.media.gid}";
 
           # update-image: ^[0-9]+\.[0-9]+\.[0-9]+$
-          image = "ghcr.io/unpackerr/unpackerr:1.1.0";
+          image = "ghcr.io/unpackerr/unpackerr:1.1.1";
 
           volumes = [
             "${configurationDirectory}:/config"
