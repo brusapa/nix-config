@@ -11,9 +11,15 @@
         "sun"
         "uranus"
         "venus"
+        "hermes"
       ];
     in
     {
+      home.file = {
+        ".ssh/id_ed25519_sk_rk_yubikey.pub".source = ../ssh-keys/yubikey5c-resident.pub;
+        ".ssh/id_ed25519_sk_rk_yubikey-backup.pub".source = ../ssh-keys/yubikey-backup-resident.pub;
+      };
+
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;
@@ -22,10 +28,6 @@
           HostName = "${host}.brusapa.com";
           User = "bruno";
           ForwardAgent = "yes";
-          RemoteForward = {
-            bind.address = "/run/user/1000/gnupg/S.gpg-agent";
-            host.address = "/run/user/1000/gnupg/S.gpg-agent.extra";
-          };
           StreamLocalBindUnlink = "yes";
         });
       };

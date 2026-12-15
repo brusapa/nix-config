@@ -4,7 +4,7 @@
     settings = {
       user = {
         name = "Bruno Santamaria";
-        email = "30648587+brusapa@users.noreply.github.com";
+        email = "brusapa@brusapa.com";
       };
       init.defaultBranch = "master";
       # Merge on pull conflicts
@@ -17,7 +17,8 @@
     lfs.enable = true;
     signing = {
       signByDefault = true;
-      key = "BD6743DAE6ABDF36";
+      format = "ssh";
+      key = "~/.ssh/id_ed25519_sk_rk_yubikey";
     };
   };
 }

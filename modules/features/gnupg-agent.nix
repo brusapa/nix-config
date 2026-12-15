@@ -1,9 +1,7 @@
 {
-  den.aspects.gnupg-agent.nixos = { pkgs, ... }: {
+  den.aspects.gnupg-agent.nixos = {
     programs.gnupg.agent = {
       enable = true;
-      enableSSHSupport = true;
-      enableExtraSocket = true;
       settings = {
         default-cache-ttl = 60;
         max-cache-ttl = 120;
