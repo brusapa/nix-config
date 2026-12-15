@@ -1,6 +1,5 @@
 {
   den.aspects.bruno.cli = {
-  
     homeManager =
       { lib, ... }:
       let
@@ -21,8 +20,6 @@
           ".ssh/id_ed25519_sk_rk_yubikey.pub".source = ../ssh-keys/yubikey5c-resident.pub;
           ".ssh/id_ed25519_sk_rk_yubikey-backup.pub".source = ../ssh-keys/yubikey-backup-resident.pub;
         };
-
-
 
         programs.ssh = {
           enable = true;
