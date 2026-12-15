@@ -20,6 +20,12 @@
         ".ssh/id_ed25519_sk_rk_yubikey-backup.pub".source = ../ssh-keys/yubikey-backup-resident.pub;
       };
 
+      sops.secrets."ssh-yubikey-handle" = {
+        owner = "bruno";
+        mode = "0600";
+        path = "/home/bruno/.ssh/id_ed25519_sk_rk_yubikey";
+      };
+
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;
