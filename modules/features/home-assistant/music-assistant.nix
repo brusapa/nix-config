@@ -6,7 +6,11 @@
     ];
 
     nixos =
-      { config, ... }:
+      {
+        config,
+        host,
+        ...
+      }:
       {
         # Since NixOS 26.11 the package doesn't bundle upstream's shared API
         # credentials, so these providers need our own: a Spotify developer app
@@ -29,7 +33,7 @@
 
         services.music-assistant = {
           enable = true;
-          openFirewall = true;
+          openFirewall = false;
           providers = [
             "spotify"
             "sonos"
@@ -45,6 +49,9 @@
           config.sops.templates."music-assistant-secrets.env".path;
 
         reverseProxy.hosts.musica.httpPort = 8095;
+
+        # Open the TCP port to stream to the devices
+        networking.firewall.interfaces.${host.wanInterface}.allowedTCPPorts = [ 8097 ];
       };
   };
 }

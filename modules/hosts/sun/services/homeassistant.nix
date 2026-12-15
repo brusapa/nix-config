@@ -57,17 +57,9 @@
           };
         };
 
-        home-assistant.backupPath = "/zstorage/internal-backups/home-assistant";
-
-        # Open 1400 port for home assistant sonos integration
-        networking.firewall.allowedTCPPorts = [ 1400 ];
-
-        services.matterjs-server = {
-          # Interface where the Matter devices live (IoT VLAN)
-          extraArgs = [
-            "--primary-interface"
-            "iotVlan"
-          ];
+        home-assistant = {
+          backupPath = "/zstorage/internal-backups/home-assistant";
+          openSonosFirewall = true;
         };
 
         # DB for historic data

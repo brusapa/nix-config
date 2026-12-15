@@ -5,7 +5,12 @@
       den.aspects.reverse-proxy
     ];
     nixos =
-      { lib, config, ... }:
+      {
+        lib,
+        config,
+        host,
+        ...
+      }:
       let
         inherit (lib) mkOption types;
         cfg = config.home-assistant;
@@ -24,6 +29,8 @@
             default = null;
             description = "Host path for backups (null disables backups)";
           };
+
+          openSonosFirewall = lib.mkEnableOption "Open the firewall port required by the Sonos integration";
         };
 
         config = {
@@ -48,6 +55,10 @@
           };
 
           reverseProxy.hosts.${cfg.subdomain}.httpPort = 8123;
+
+          networking.firewall.interfaces.${host.wanInterface}.allowedTCPPorts =
+            lib.mkIf cfg.openSonosFirewall
+              [ 1400 ];
         };
       };
   };

@@ -87,11 +87,7 @@
             ];
           };
 
-          networking.firewall = {
-            enable = true;
-            allowedTCPPorts = [ cfg.tlsPort ];
-          };
-
+          networking.firewall.interfaces."podman*".allowedTCPPorts = [ cfg.tlsPort ];
         };
       };
   };

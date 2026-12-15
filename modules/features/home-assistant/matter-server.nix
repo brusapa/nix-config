@@ -6,9 +6,11 @@
       extraArgs = [
         "--vendorid"
         "4939"
+        "--primary-interface"
+        "iotVlan"
       ];
     };
     # Open mDNS on firewall for the matter server
-    networking.firewall.allowedUDPPorts = [ 5353 ];
+    networking.firewall.interfaces.iotVlan.allowedUDPPorts = [ 5353 ];
   };
 }

@@ -9,6 +9,5 @@
         MINUTES 5  
       '';
     };
-    networking.firewall.allowedTCPPorts = [ 3551 ];
   };
 }

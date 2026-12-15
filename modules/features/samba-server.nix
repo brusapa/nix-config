@@ -1,20 +1,28 @@
 {
   den.aspects.samba-server.nixos =
-    { config, ... }:
+    {
+      config,
+      lib,
+      host,
+      ...
+    }:
     {
       services.samba = {
         enable = true;
-        openFirewall = true;
+        openFirewall = false;
         settings = {
           global = {
             "workgroup" = "WORKGROUP";
-            "server string" = "${config.networking.hostName}";
-            "netbios name" = "${config.networking.hostName}";
+            "server string" = config.networking.hostName;
+            "netbios name" = config.networking.hostName;
             "invalid users" = [
               "root"
             ];
             "passwd program" = "/run/wrappers/bin/passwd %u";
             security = "user";
+            "server min protocol" = "SMB2_02";
+            "smb ports" = "445";
+            "disable netbios" = "yes";
 
             # Optimizations for macOS y ZFS (Fruit module)
             "vfs objects" = "catia fruit streams_xattr";
@@ -29,16 +37,18 @@
         };
       };
 
-      # Annnounce the server to MacOS clients (Bonjour/mDNS)
-      services.avahi = {
-        enable = true;
-        nssmdns4 = true;
-        openFirewall = true;
-        settings.publish = {
-          publish-addresses = true;
-          disable-publishing = false;
-          disable-user-service-publishing = false;
-        };
-      };
+      networking.firewall.interfaces =
+        lib.genAttrs
+          (
+            [
+              host.wanInterface
+            ]
+            ++ lib.optionals config.services.tailscale.enable [
+              config.services.tailscale.interfaceName
+            ]
+          )
+          (_: {
+            allowedTCPPorts = [ 445 ];
+          });
     };
 }

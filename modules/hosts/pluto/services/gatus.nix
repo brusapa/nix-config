@@ -99,7 +99,7 @@
                 default-alert = {
                   description = "health check fallido";
                   send-on-resolved = true;
-                  failure-threshold = 1;
+                  failure-threshold = 5;
                   success-threshold = 1;
                 };
               };
