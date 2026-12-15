@@ -39,7 +39,7 @@
         owner = "bruno";
         mode = "0600";
         sopsFile = ../secrets.yaml;
-        path = "/home/bruno/.ssh/id_ed25519_sk_rk_yubikey";
+        path = "${config.users.users.bruno.home}/.ssh/id_ed25519_sk_rk_yubikey";
       };
     };
   };
