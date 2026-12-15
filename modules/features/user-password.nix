@@ -13,7 +13,8 @@
     provides.to-hosts.nixos = {
       sops.secrets."${user.userName}-hashed-password" = {
         neededForUsers = true;
-        sopsFile = ../users/secrets.yaml;
+        key = "nixos-hashed-password";
+        sopsFile = ../users/${user.userName}/secrets.yaml;
       };
     };
   };

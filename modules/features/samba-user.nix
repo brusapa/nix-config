@@ -12,7 +12,10 @@
       secret = "${name}-smb-password";
     in
     lib.mkIf config.services.samba.enable {
-      sops.secrets.${secret}.sopsFile = ../users/secrets.yaml;
+      sops.secrets.${secret} = {
+        sopsFile = ../users/${name}/secrets.yaml;
+        key = "smb-password";
+      };
 
       system.activationScripts."init_${name}_smbpasswd" = {
         deps = [

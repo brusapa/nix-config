@@ -12,7 +12,7 @@ keys:
     - &venus age183mu9f6kweta6dq8wuwpjz7wug8jj20uy4224rjwc78z8xe5afuslttjpy
     - &pluto age138e2g9zvd7lm28ehqcqyhxatffrs8el5hwyggs76x6jec8qlsecsp3wkcw
 creation_rules:
-  - path_regex: modules/users/secrets.yaml$
+  - path_regex: modules[/\\]users[/\\]secrets\.yaml$
     key_groups:
       - pgp:
         - *bruno
@@ -26,62 +26,76 @@ creation_rules:
         - *jupiter
         - *venus
         - *pluto
-  - path_regex: modules/hosts/sun/secrets.yaml$
+  - path_regex: modules[/\\]users[/\\][^/\\]+[/\\]secrets\.yaml$
     key_groups:
       - pgp:
         - *bruno
         age:
         - *backup
         - *sun
-  - path_regex: modules/hosts/mars/secrets.yaml$
+        - *mars
+        - *mercury
+        - *wsl
+        - *uranus
+        - *jupiter
+        - *venus
+        - *pluto
+  - path_regex: modules[/\\]hosts[/\\]sun[/\\]secrets\.yaml$
+    key_groups:
+      - pgp:
+        - *bruno
+        age:
+        - *backup
+        - *sun
+  - path_regex: modules[/\\]hosts[/\\]mars[/\\]secrets\.yaml$
     key_groups:
       - pgp:
         - *bruno
         age:
         - *backup
         - *mars
-  - path_regex: modules/hosts/mercury/secrets.yaml$
+  - path_regex: modules[/\\]hosts[/\\]mercury[/\\]secrets\.yaml$
     key_groups:
       - pgp:
         - *bruno
         age:
         - *backup
         - *mercury
-  - path_regex: modules/hosts/wsl/secrets.yaml$
+  - path_regex: modules[/\\]hosts[/\\]wsl[/\\]secrets\.yaml$
     key_groups:
       - pgp:
         - *bruno
         age:
         - *backup
         - *wsl
-  - path_regex: modules/hosts/uranus/secrets.yaml$
+  - path_regex: modules[/\\]hosts[/\\]uranus[/\\]secrets\.yaml$
     key_groups:
       - pgp:
         - *bruno
         age:
         - *backup
         - *uranus
-  - path_regex: modules/hosts/jupiter/secrets.yaml$
+  - path_regex: modules[/\\]hosts[/\\]jupiter[/\\]secrets\.yaml$
     key_groups:
       - pgp:
         - *bruno
         age:
         - *backup
         - *jupiter
-  - path_regex: modules/hosts/venus/secrets.yaml$
+  - path_regex: modules[/\\]hosts[/\\]venus[/\\]secrets\.yaml$
     key_groups:
       - pgp:
         - *bruno
         age:
         - *backup
         - *venus
-  - path_regex: modules/hosts/saturn/secrets.yaml$
+  - path_regex: modules[/\\]hosts[/\\]saturn[/\\]secrets\.yaml$
     key_groups:
       - pgp:
         - *bruno
         age:
         - *backup
-  - path_regex: modules/hosts/pluto/secrets.yaml$
+  - path_regex: modules[/\\]hosts[/\\]pluto[/\\]secrets\.yaml$
     key_groups:
       - pgp:
         - *bruno
