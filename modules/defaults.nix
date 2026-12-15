@@ -92,8 +92,11 @@
           useUserPackages = true;
         };
 
-        # Run unpatched dynamic binaries on NixOS.
-        programs.nix-ld.enable = true;
+        programs = {
+          # Run unpatched dynamic binaries on NixOS.
+          nix-ld.enable = true;
+          ssh.startAgent = true; # Start SSH agent by default
+        };
 
         # Network related options
         networking = {

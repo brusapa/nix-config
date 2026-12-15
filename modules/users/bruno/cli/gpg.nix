@@ -1,13 +1,5 @@
 {
-  den.aspects.bruno.cli.homeManager = { pkgs, ... }: {
-    home.packages = with pkgs; [
-      (writeShellScriptBin "fixgpg" ''
-        #!/bin/sh
-        gpgconf --kill gpg-agent
-        echo "GPG agent restarted. Please, re-establish the SSH connection."
-      '')
-    ];
-
+  den.aspects.bruno.cli.homeManager = {
     programs.gpg = {
       enable = true;
 

@@ -13,6 +13,7 @@
       den.aspects.server
 
       # Other features
+      den.aspects.comin
       den.aspects.pangolin-server
       den.aspects.beszelAgent
       den.aspects.mail-server
@@ -72,6 +73,13 @@
       boot.kernel.sysctl = {
         "net.ipv4.ip_nonlocal_bind" = 1;
         "net.ipv6.ip_nonlocal_bind" = 1;
+      };
+
+      # Define comin retention to keep only one successfull old generation
+      services.comin.retention = {
+        deployment_boot_entry_capacity = 2;
+        deployment_successful_capacity = 2;
+        deployment_any_capacity = 3; # margen para un despliegue fallido
       };
 
       system.stateVersion = "26.05";

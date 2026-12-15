@@ -56,11 +56,11 @@
           "wheel"
         ];
 
-        openssh.authorizedKeys.keyFiles =
-          (builtins.filter (p: lib.hasSuffix ".pub" (toString p)) (
+        openssh.authorizedKeys.keyFiles = (
+          builtins.filter (p: lib.hasSuffix ".pub" (toString p)) (
             lib.filesystem.listFilesRecursive ./ssh-keys
-          ))
-          ++ [ ./ssh-gpg.pub ];
+          )
+        );
       };
 
     homeManager = { pkgs, ... }: {

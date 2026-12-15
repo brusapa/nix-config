@@ -1,33 +1,46 @@
 {
-  den.aspects.bruno.cli.homeManager =
-    { lib, ... }:
-    let
-      myHosts = [
-        "jupiter"
-        "mars"
-        "mercury"
-        "pluto"
-        "saturn"
-        "sun"
-        "uranus"
-        "venus"
-      ];
-    in
-    {
-      programs.ssh = {
-        enable = true;
-        enableDefaultConfig = false;
+  den.aspects.bruno.cli = {
+    homeManager =
+      { lib, ... }:
+      let
+        myHosts = [
+          "jupiter"
+          "mars"
+          "mercury"
+          "pluto"
+          "saturn"
+          "sun"
+          "uranus"
+          "venus"
+          "hermes"
+        ];
+      in
+      {
+        home.file = {
+          ".ssh/id_ed25519_sk_rk_yubikey.pub".source = ../ssh-keys/yubikey5c-resident.pub;
+          ".ssh/id_ed25519_sk_rk_yubikey-backup.pub".source = ../ssh-keys/yubikey-backup-resident.pub;
+        };
 
-        settings = lib.genAttrs myHosts (host: {
-          HostName = "${host}.brusapa.com";
-          User = "bruno";
-          ForwardAgent = "yes";
-          RemoteForward = {
-            bind.address = "/run/user/1000/gnupg/S.gpg-agent";
-            host.address = "/run/user/1000/gnupg/S.gpg-agent.extra";
-          };
-          StreamLocalBindUnlink = "yes";
-        });
+        programs.ssh = {
+          enable = true;
+          enableDefaultConfig = false;
+
+          settings = lib.genAttrs myHosts (host: {
+            HostName = "${host}.brusapa.com";
+            User = "bruno";
+            ForwardAgent = "yes";
+            StreamLocalBindUnlink = "yes";
+          });
+        };
+      };
+
+    provides.to-hosts.nixos = { config, ... }: {
+      sops.secrets."ssh-yubikey-handle" = {
+        owner = "bruno";
+        mode = "0600";
+        sopsFile = ../secrets.yaml;
+        path = "${config.users.users.bruno.home}/.ssh/id_ed25519_sk_rk_yubikey";
       };
     };
+  };
 }

@@ -9,7 +9,10 @@
     provides.to-hosts.nixos = { config, ... }: {
       # Load the secrets
       sops = {
-        secrets.gurenda-smb-password.sopsFile = ../../secrets.yaml;
+        secrets.gurenda-smb-password = {
+          key = "smb-password";
+          sopsFile = ../secrets.yaml;
+        };
         templates."gurenda-cifs-credentials" = {
           content = ''
             username=gurenda

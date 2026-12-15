@@ -18,7 +18,7 @@
       in
       {
         nixos =
-          { config, pkgs, ... }:
+          { pkgs, ... }:
           {
             imports = [ inputs.comin.nixosModules.comin ];
 
@@ -36,9 +36,6 @@
                       name = "deploy";
                       operation = if isWorkstation then "boot" else "switch";
                     };
-                    # comin always deploys a testing branch too. Keep it under
-                    # `deploy*` so the same GitHub ruleset protects it.
-                    testing.name = "deploy-testing-${config.services.comin.hostname}";
                   };
                 }
               ];

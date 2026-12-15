@@ -76,9 +76,9 @@
               "127.0.0.1:${toString cfg.port}:8971/tcp"
               # RTSP restream, open to the LAN on purpose to watch the cameras
               # from other devices. Published ports bypass the NixOS firewall.
-              "8554:8554/tcp"
-              "8555:8555/tcp"
-              "8555:8555/udp"
+              "127.0.0.1:8554:8554/tcp"
+              "127.0.0.1:8555:8555/tcp"
+              "127.0.0.1:8555:8555/udp"
             ];
 
             devices = [
@@ -96,12 +96,6 @@
             [ cfg.media-path ];
 
           reverseProxy.hosts.frigate.httpsPort = cfg.port;
-
-          # Allow webrtc access through firewall
-          networking.firewall = {
-            allowedTCPPorts = [ 8555 ];
-            allowedUDPPorts = [ 8555 ];
-          };
 
         };
       };
