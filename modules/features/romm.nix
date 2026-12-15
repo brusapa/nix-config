@@ -79,7 +79,7 @@
 
           romm = {
             # update-image: ^[0-9]+\.[0-9]+\.[0-9]+$
-            image = "ghcr.io/rommapp/romm:5.5.1";
+            image = "ghcr.io/rommapp/romm:5.5.2";
             dependsOn = [ "romm-db" ];
             volumes = [
               "romm_resources:/romm/resources"
