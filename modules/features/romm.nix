@@ -62,7 +62,7 @@
 
         virtualisation.oci-containers.containers = {
           romm-db = {
-            # update-image: ^[0-9]+\.[0-9]+\.[0-9]+$
+            # update-image: ^12\.[0-9]+\.[0-9]+$
             image = "docker.io/library/mariadb:12.3.4";
             volumes = [
               "${config-path}/db:/var/lib/mysql"
@@ -79,7 +79,7 @@
 
           romm = {
             # update-image: ^[0-9]+\.[0-9]+\.[0-9]+$
-            image = "ghcr.io/rommapp/romm:5.5.1";
+            image = "ghcr.io/rommapp/romm:5.5.2";
             dependsOn = [ "romm-db" ];
             volumes = [
               "romm_resources:/romm/resources"
