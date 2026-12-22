@@ -77,8 +77,8 @@
 
       # Define comin retention to keep only one successfull old generation
       services.comin.retention = {
-        deployment_boot_entry_capacity = 2;
-        deployment_successful_capacity = 2;
+        deployment_boot_entry_capacity = 3;
+        deployment_successful_capacity = 3;
         deployment_any_capacity = 3; # margen para un despliegue fallido
       };
 
