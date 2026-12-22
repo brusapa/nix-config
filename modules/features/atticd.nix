@@ -7,7 +7,7 @@
     ];
 
     nixos =
-      { config, ... }:
+      { config, host, ... }:
       let
         port = 6732;
       in
@@ -44,7 +44,10 @@
         };
 
         # Allow raw access through tailscale
-        networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ port ];
+        networking.firewall.interfaces = {
+          tailscale0.allowedTCPPorts = [ port ];
+          ${host.wanInterface}.allowedTCPPorts = [ port ];
+        };
       };
   };
 }
