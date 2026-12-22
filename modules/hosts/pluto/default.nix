@@ -75,13 +75,6 @@
         "net.ipv6.ip_nonlocal_bind" = 1;
       };
 
-      # Define comin retention to keep only one successfull old generation
-      services.comin.retention = {
-        deployment_boot_entry_capacity = 3;
-        deployment_successful_capacity = 3;
-        deployment_any_capacity = 3; # margen para un despliegue fallido
-      };
-
       system.stateVersion = "26.05";
     };
   };
