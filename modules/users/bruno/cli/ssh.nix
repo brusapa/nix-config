@@ -14,6 +14,10 @@
           "venus"
           "hermes"
         ];
+        # Hosts cuyo usuario no es "bruno"
+        hostUsers = {
+          hermes = "hermes";
+        };
       in
       {
         home.file = {
@@ -28,8 +32,7 @@
           settings =
             lib.genAttrs myHosts (host: {
               HostName = "${host}.brusapa.com";
-              User = "bruno";
-              IdentityFile = "~/.ssh/id_ed25519_sk_rk_yubikey";
+              User = hostUsers.${host} or "bruno";
               ForwardAgent = "yes";
               StreamLocalBindUnlink = "yes";
             })
