@@ -18,6 +18,7 @@
       den.aspects.comin
       den.aspects.gaming
       den.aspects.sunshine
+      den.aspects.containers
 
       # Hardware
       den.aspects.amd-cpu

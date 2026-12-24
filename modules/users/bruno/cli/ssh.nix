@@ -25,12 +25,16 @@
           enable = true;
           enableDefaultConfig = false;
 
-          settings = lib.genAttrs myHosts (host: {
-            HostName = "${host}.brusapa.com";
-            User = "bruno";
-            ForwardAgent = "yes";
-            StreamLocalBindUnlink = "yes";
-          });
+          settings =
+            lib.genAttrs myHosts (host: {
+              HostName = "${host}.brusapa.com";
+              User = "bruno";
+              ForwardAgent = "yes";
+              StreamLocalBindUnlink = "yes";
+            })
+            // {
+              "*".IdentityFile = "~/.ssh/id_ed25519_sk_rk_yubikey.pub";
+            };
         };
       };
 
