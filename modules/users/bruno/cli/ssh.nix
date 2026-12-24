@@ -14,7 +14,6 @@
           "venus"
           "hermes"
         ];
-      
         # Hosts cuyo usuario no es "bruno"
         hostUsers = {
           hermes = "hermes";
