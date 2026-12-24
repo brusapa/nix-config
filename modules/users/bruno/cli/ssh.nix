@@ -29,11 +29,12 @@
             lib.genAttrs myHosts (host: {
               HostName = "${host}.brusapa.com";
               User = "bruno";
+              IdentityFile = "~/.ssh/id_ed25519_sk_rk_yubikey";
               ForwardAgent = "yes";
               StreamLocalBindUnlink = "yes";
             })
             // {
-              "*".IdentityFile = "~/.ssh/id_ed25519_sk_rk_yubikey.pub";
+              "*".IdentityFile = "~/.ssh/id_ed25519_sk_rk_yubikey";
             };
         };
       };
