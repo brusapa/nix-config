@@ -31,7 +31,7 @@
 
         virtualisation.oci-containers.containers.opentodo = {
           # update-image: ^[0-9]+\.[0-9]+\.[0-9]+$
-          image = "ghcr.io/opentodoapp/opentodo:1.25.2";
+          image = "ghcr.io/opentodoapp/opentodo:1.32.0";
           volumes = [
             "${data-path}:/data"
           ];

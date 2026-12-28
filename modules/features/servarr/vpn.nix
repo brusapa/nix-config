@@ -23,7 +23,7 @@
 
       virtualisation.oci-containers.containers.servarr-vpn = {
         # update-image: ^v[0-9]+\.[0-9]+\.[0-9]+$
-        image = "docker.io/qmcgaw/gluetun:v3.41.3";
+        image = "docker.io/qmcgaw/gluetun:v3.41.4";
 
         extraOptions = [
           "--cap-add=net_admin"
