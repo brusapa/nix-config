@@ -55,7 +55,7 @@
           virtualisation.oci-containers.containers.wallos = {
 
             # update-image: ^[0-9]+\.[0-9]+\.[0-9]+$
-            image = "ghcr.io/ellite/wallos:6.2.0";
+            image = "ghcr.io/ellite/wallos:6.2.1";
 
             volumes = [
               "${dataPath}/db:/var/www/html/db"

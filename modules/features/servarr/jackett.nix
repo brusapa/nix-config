@@ -34,7 +34,7 @@
 
           jackett = {
             # update-image: ^[0-9]+\.[0-9]+\.[0-9]+$
-            image = "docker.io/linuxserver/jackett:0.25.232";
+            image = "docker.io/linuxserver/jackett:0.25.307";
 
             volumes = [
               "${vars.config-path}:/config"
